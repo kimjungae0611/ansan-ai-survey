@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>AI 활용 실태 설문 · 안산공고</title><style>
+:root{--ground:#f9fafb;--surface:#fff;--text:#111827;--muted:#535d6a;--accent:#b8336a;--soft:#fdf2f7;--track:#f8dbe8;--border:#d1d5db}*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--text);font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;font-size:16px;line-height:1.65}button,input,select{font:inherit}button,a,input{touch-action:manipulation}button{min-height:46px;padding:10px 20px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);cursor:pointer}button.primary{background:var(--accent);border-color:var(--accent);color:white}button:hover{filter:brightness(.94)}button:active{transform:translateY(1px)}button:disabled{opacity:.55;cursor:wait}a{color:#8d2350}a,button,input,select{outline-offset:4px} :focus-visible{outline:3px solid var(--accent)}header{max-width:1120px;margin:auto;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:700}.brand span{color:var(--accent)}main{max-width:1120px;margin:12px auto 72px;padding:0 24px}h1{font-size:32px;line-height:1.3;letter-spacing:-.04em;margin:0 0 18px}h2,legend{font-size:18px;line-height:1.5;font-weight:700}p{margin:12px 0}.muted{color:var(--muted)}.notice{background:var(--soft);color:#6b1d3e;padding:16px 20px;border-radius:6px;margin:20px 0}.status{min-height:28px;white-space:pre-line;overflow-wrap:anywhere}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0}input[type=email],input[type=password]{display:block;width:100%;border:1px solid #8993a0;border-radius:6px;min-height:48px;padding:10px 12px;margin:6px 0 18px;background:white}input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--accent);flex-shrink:0}label{cursor:pointer}.check{display:flex;gap:12px;align-items:center;min-height:48px}footer{max-width:1120px;margin:auto;padding:24px;color:var(--muted);font-size:14px} [hidden]{display:none!important}.screenreader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:640px){header{padding:18px 16px;font-size:14px}main{padding:0 16px;margin-top:8px}h1{font-size:27px}footer{padding:16px}.actions button{flex:1}}
+main{max-width:760px}.intro{padding:28px 0 12px}.intro p{max-width:600px}.progressline{position:sticky;top:0;background:var(--ground);padding:12px 0;z-index:2}.progressline p{display:flex;justify-content:space-between;margin:0 0 6px;font-size:14px}progress{width:100%;height:8px;border:0;accent-color:var(--accent);display:block}progress::-webkit-progress-bar{background:var(--track);border-radius:4px}progress::-webkit-progress-value{background:var(--accent);border-radius:4px}fieldset{margin:0;padding:28px 0;border:0;min-width:0;border-bottom:1px solid #e5e7eb}legend{float:left;width:100%;padding:0;margin-bottom:14px}fieldset .options{clear:both;display:grid;gap:8px}.option{display:flex;gap:12px;align-items:center;min-height:52px;padding:12px 16px;background:white;border:1px solid var(--border);border-radius:6px}.option:has(input:checked){background:var(--soft);border-color:var(--accent)}.hint{font-size:14px;color:var(--muted);margin:0 0 12px}.privacy{margin-top:28px}.complete{padding:40px 0}.complete h2{font-size:28px}
+</style></head><body>
+<header><div class="brand"><span>안산공고</span> · AI 활용 실태 설문</div><span class="muted">학생용</span></header>
+<main><section class="intro"><h1>AI, 어떻게 쓰고 있나요?</h1><p>여러분의 경험을 들려주세요. 안산공고의 AI 교육을 준비하는 데 활용합니다. 정답을 맞히는 시험이 아니니, 모르는 것도 편하게 골라주세요.</p><p class="muted">10문항 · 약 3분 · 익명 · 모든 문항은 하나만 선택</p></section>
+<div id="mode" class="notice" hidden></div><noscript><p>설문을 사용하려면 브라우저의 JavaScript를 켜 주세요.</p></noscript>
+<form id="survey"><div class="progressline"><p><span id="progressText" aria-live="polite">0 / 10문항 응답</span><span>당신의 경험을 그대로</span></p><progress id="progress" value="0" max="10" aria-label="응답 진행률"></progress></div><div id="questions"></div>
+<section class="privacy"><h2>제출 전에 확인해 주세요</h2><p>이름·학번·반·이메일을 수집하지 않습니다. 선택한 답변, 제출 시각과 무작위 응답 번호만 저장하며, 지정된 관리자만 확인합니다. 참여는 자율이며 제출 전에는 언제든 창을 닫아 중단할 수 있습니다.</p><p class="muted">보관 기간은 조사 종료 후 90일입니다. 서버 제공자는 서비스 운영을 위해 접속 로그를 처리할 수 있습니다. 익명 응답은 제출 후 개인별로 찾아 수정·철회하기 어렵습니다.</p><label class="check"><input id="consent" type="checkbox" required>위 안내를 읽었으며 자발적으로 설문에 참여합니다.</label></section>
+<div class="actions"><button class="primary" id="submit" type="submit">익명으로 제출하기</button></div></form>
+<div id="done" class="complete" tabindex="-1" hidden><h2>응답해 주셔서 감사합니다.</h2><p id="receipt"></p><p>여러분의 경험을 더 나은 AI 교육으로 이어가겠습니다.</p></div><p id="status" class="status" role="status" aria-live="polite"></p></main><footer>안산공고 AI 교육 기초 조사 · 개인정보는 답변에 포함하지 마세요.</footer>
+<script>
+const CONFIG = {
+  url: 'https://gcatsutpctutxneaweka.supabase.co',
+  key: 'sb_publishable_RqeaUmZZHUwsnNNi0T1_Ow_gFvICz0A'
+};
+const QUESTIONS = [{"title": "AI에 대해 얼마나 알고 있나요?", "options": ["처음 들어 보거나 잘 몰라요", "이름과 대략적인 뜻은 알아요", "주요 기능과 활용 방법을 알아요", "원리와 한계까지 설명할 수 있어요"]}, {"title": "생성형 AI에 대한 설명으로 가장 알맞은 것은?", "options": ["항상 사실만 알려 주는 검색 도구", "학습한 패턴을 바탕으로 글·이미지 등을 만드는 기술", "인터넷 연결 속도를 높이는 기술", "잘 모르겠어요"]}, {"title": "최근 한 달 동안 AI 도구를 얼마나 사용했나요?", "options": ["사용하지 않았어요", "월 1~3회", "주 1~2회", "주 3회 이상"]}, {"title": "AI 챗봇으로 학습이나 과제를 도와 본 적이 있나요?", "options": ["없어요", "한두 번 시도했어요", "가끔 사용해요", "자주 사용해요"]}, {"title": "AI로 이미지를 생성해 본 적이 있나요?", "options": ["없어요", "한두 번 시도했어요", "가끔 만들어요", "자주 만들어요"]}, {"title": "AI로 영상을 만들거나 편집해 본 적이 있나요?", "options": ["없어요", "자동 자막·음성 등 일부 기능을 써 봤어요", "AI 영상 생성이나 편집을 해 봤어요", "여러 AI 영상 기능을 함께 활용해요"]}, {"title": "바이브 코딩을 해 본 적이 있나요?", "options": ["처음 듣거나 해 본 적 없어요", "들어 봤지만 해 본 적 없어요", "AI에 말로 요청해 코드를 만들어 봤어요", "만든 코드를 수정해 웹·앱을 완성해 봤어요"]}, {"title": "AI가 준 정보를 사용할 때 사실을 확인하나요?", "options": ["AI를 사용해 본 적 없어요", "별도로 확인하지 않아요", "중요한 내용은 다른 자료로 확인해요", "출처와 내용을 여러 자료로 비교해요"]}, {"title": "AI에 입력하면 안 되는 정보로 가장 알맞은 것은?", "options": ["공개된 날씨 정보", "개인정보와 비밀번호", "일반적인 수학 문제", "잘 모르겠어요"]}, {"title": "학교에서 가장 배우고 싶은 AI 활용은 무엇인가요?", "options": ["학습·자료 조사와 글쓰기", "이미지·디자인 제작", "영상·음성 제작과 편집", "바이브 코딩으로 웹·앱 만들기", "AI 원리·윤리와 안전한 사용", "아직 잘 모르겠어요"]}];
+const DEMO = new URLSearchParams(location.search).get('demo') === '1';
+const $ = id => document.getElementById(id);
+const configured = () => /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(CONFIG.url) && !CONFIG.url.includes('YOUR_') && CONFIG.key.startsWith('sb_publishable_');
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
+function message(text){$('status').textContent=text;}
+async function api(path,{method='GET',body,token,headers={}}={}){
+ const r=await fetch(CONFIG.url+path,{method,headers:{apikey:CONFIG.key,...(token?{Authorization:'Bearer '+token}:{}),...(body?{'Content-Type':'application/json'}:{}),...headers},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(20000),cache:'no-store',credentials:'omit'});
+ const data=await r.json().catch(()=>null);
+ if(!r.ok){const error=new Error(r.status===401?'로그인이 만료되었거나 계정 정보가 올바르지 않습니다.':r.status===403?'관리자 권한이 없습니다. 계정 허용 목록을 확인하세요.':'요청에 실패했습니다. 연결과 백엔드 설정을 확인하고 다시 시도하세요.');error.status=r.status;throw error;}
+ return data;
+}
+
+let requestId;
+function getId(){
+ // shortcut: 브라우저의 저장소를 지우거나 다른 기기에서 참여하면 재제출할 수 있습니다.
+ try{const v=localStorage.getItem('ansan-ai-v1-request');if(v&&/^[0-9a-f-]{36}$/.test(v))return v;}catch{}
+ const id=crypto.randomUUID();try{localStorage.setItem('ansan-ai-v1-request',id);}catch{}return id;
+}
+QUESTIONS.forEach((q,i)=>{
+ const field=el('fieldset'),legend=el('legend',`${i+1}. ${q.title}`);field.append(legend);
+ if(i===6)field.append(el('p','바이브 코딩: AI에 일상 언어로 요청하며 코드를 만들고 수정하는 방식입니다.','hint'));
+ const options=el('div',undefined,'options');
+ q.options.forEach((label,j)=>{const wrap=el('label',undefined,'option'),input=el('input');input.type='radio';input.name='q'+i;input.value=j;input.required=true;wrap.append(input,el('span',label));options.append(wrap)});field.append(options);$('questions').append(field);
+});
+$('survey').addEventListener('change',()=>{const n=new FormData($('survey'));const count=QUESTIONS.filter((_,i)=>n.has('q'+i)).length;$('progress').value=count;$('progressText').textContent=`${count} / 10문항 응답`;});
+if(DEMO){$('mode').hidden=false;$('mode').textContent='데모 모드 · 응답은 서버에 전송되거나 저장되지 않습니다.';}
+else if(!configured()){$('mode').hidden=false;$('mode').textContent='아직 응답 수집이 연결되지 않았습니다. 담당자가 백엔드 설정을 완료한 후 참여해 주세요.';$('submit').disabled=true;}
+try{if(!DEMO&&localStorage.getItem('ansan-ai-v1-done')){showDone('이 브라우저에서 이미 제출한 설문입니다. 중복 참여를 삼가 주세요.');}}catch{}
+function showDone(text){$('survey').hidden=true;$('done').hidden=false;$('receipt').textContent=text;$('done').focus();}
+$('survey').addEventListener('submit',async e=>{
+ e.preventDefault();if(!$('survey').reportValidity())return;
+ const answers=QUESTIONS.map((_,i)=>Number(new FormData($('survey')).get('q'+i)));
+ $('submit').disabled=true;message('응답을 제출하고 있습니다. 잠시만 기다려 주세요.');
+ try{
+  if(!DEMO){if(!configured())throw new Error('백엔드 설정이 필요합니다.');requestId ||= getId();await api('/rest/v1/rpc/submit_survey',{method:'POST',body:{p_id:requestId,p_answers:answers}});try{localStorage.setItem('ansan-ai-v1-done','1');}catch{}}
+  message('');showDone(DEMO?'데모 제출이 완료되었습니다. 실제 응답은 저장하지 않았습니다.':'응답이 안전하게 접수되었습니다. 창을 닫아도 됩니다.');
+ }catch(err){message((err.name==='TimeoutError'?'연결 시간이 초과되었습니다.':err.message)+' 답변은 이 화면에 남아 있습니다. 다시 제출해 주세요.');$('submit').disabled=false;}
+});
+</script></body></html>
