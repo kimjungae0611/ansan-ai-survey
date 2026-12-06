@@ -1,69 +1,171 @@
 <!doctype html>
+
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>AI 설문 관리자 · 안산공고</title><style>
+
 :root{--ground:#f9fafb;--surface:#fff;--text:#111827;--muted:#535d6a;--accent:#b8336a;--soft:#fdf2f7;--track:#f8dbe8;--border:#d1d5db}*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--text);font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;font-size:16px;line-height:1.65}button,input,select{font:inherit}button,a,input{touch-action:manipulation}button{min-height:46px;padding:10px 20px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);cursor:pointer}button.primary{background:var(--accent);border-color:var(--accent);color:white}button:hover{filter:brightness(.94)}button:active{transform:translateY(1px)}button:disabled{opacity:.55;cursor:wait}a{color:#8d2350}a,button,input,select{outline-offset:4px} :focus-visible{outline:3px solid var(--accent)}header{max-width:1120px;margin:auto;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:700}.brand span{color:var(--accent)}main{max-width:1120px;margin:12px auto 72px;padding:0 24px}h1{font-size:32px;line-height:1.3;letter-spacing:-.04em;margin:0 0 18px}h2,legend{font-size:18px;line-height:1.5;font-weight:700}p{margin:12px 0}.muted{color:var(--muted)}.notice{background:var(--soft);color:#6b1d3e;padding:16px 20px;border-radius:6px;margin:20px 0}.status{min-height:28px;white-space:pre-line;overflow-wrap:anywhere}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0}input[type=email],input[type=password]{display:block;width:100%;border:1px solid #8993a0;border-radius:6px;min-height:48px;padding:10px 12px;margin:6px 0 18px;background:white}input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--accent);flex-shrink:0}label{cursor:pointer}.check{display:flex;gap:12px;align-items:center;min-height:48px}footer{max-width:1120px;margin:auto;padding:24px;color:var(--muted);font-size:14px} [hidden]{display:none!important}.screenreader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:640px){header{padding:18px 16px;font-size:14px}main{padding:0 16px;margin-top:8px}h1{font-size:27px}footer{padding:16px}.actions button{flex:1}}
+
  .login{max-width:460px;margin:36px auto;padding:28px;background:white;border:1px solid #e5e7eb;border-radius:8px}.login h2{font-size:24px;margin-top:0}.metrics{display:flex;gap:48px;flex-wrap:wrap;margin:24px 0 32px}.metric p{margin:0}.value{font-size:30px;font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 36px}.result{min-width:0;padding-bottom:12px}.result h2{margin:0 0 16px}.barrow{position:relative;min-height:45px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0;padding:9px 10px;isolation:isolate;font-size:14px}.barfill{position:absolute;top:0;left:0;bottom:0;background:var(--track);z-index:-1;border-radius:5px}.barrow .num{font-variant-numeric:tabular-nums;white-space:nowrap}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:12px 8px;border-bottom:1px solid #e5e7eb;white-space:nowrap}th{font-weight:500;color:var(--muted)}select{min-height:46px;padding:8px;border:1px solid var(--border);background:white;border-radius:6px}main>h1{font-size:28px}#dashboard>h2{font-size:24px}td:not(:first-child),th:not(:first-child){text-align:right}#dashboard .actions{margin:12px 0}.sectiontitle{margin-top:32px}.small{font-size:14px}@media(max-width:760px){.grid{grid-template-columns:1fr}.metrics{gap:24px}.login{padding:22px 18px}.value{font-size:26px}}
-@media(max-width:640px){#dashboard .actions button{flex:0 1 auto;padding:8px 12px;white-space:nowrap}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric .muted{font-size:12px;min-height:40px}.value{font-size:24px}}</style></head><body>
+
+@media(max-width:640px){#dashboard .actions button{flex:0 1 auto;padding:8px 12px;white-space:nowrap}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric .muted{font-size:12px;min-height:40px}.value{font-size:24px}}button.danger{color:#a11b22;border-color:#a11b22}dialog{width:min(480px,calc(100% - 32px));max-height:calc(100vh - 48px);overflow:auto;border:1px solid var(--border);border-radius:8px;padding:24px;color:var(--text);background:white}dialog::backdrop{background:rgba(17,24,39,.5)}dialog h2{margin-top:0}dialog input[type=text]{display:block;width:100%;min-height:48px;padding:10px;border:1px solid #8993a0;border-radius:6px}dialog .actions{justify-content:flex-end}.reset-note{font-size:14px;color:var(--muted)}</style></head><body>
+
 <header><div class="brand"><span>안산공고</span> · AI 활용 실태 설문</div><a href="index.html">학생 설문</a></header><main><h1>AI 활용 실태 설문 관리</h1>
+
 <div id="mode" class="notice" hidden></div><noscript>관리자 화면에는 JavaScript가 필요합니다.</noscript>
+
 <section id="login" class="login"><h2>관리자 로그인</h2><p class="muted">지정된 관리자 계정으로 응답을 확인합니다.</p><form id="loginform"><label for="email">이메일</label><input id="email" type="email" autocomplete="username" required><label for="password">비밀번호</label><input id="password" type="password" autocomplete="current-password" required><button id="loginbutton" class="primary" type="submit">로그인</button></form><p class="small muted">비밀번호와 로그인 정보는 이 브라우저에 저장하지 않습니다. 공용 기기에서는 사용 후 로그아웃하세요.</p><a href="?demo=1">샘플 데이터로 화면 둘러보기</a></section>
-<section id="dashboard" hidden><h2>AI 활용, 경험의 분포</h2><p id="freshness" class="muted">아직 응답을 불러오지 않았습니다.</p><div class="actions"><button id="refresh" type="button">새로고침</button><button id="csv" type="button" disabled>전체 응답 CSV</button><button id="logout" type="button">로그아웃</button></div>
-<div class="metrics"><div class="metric"><p class="muted">전체 응답</p><p class="value" id="total">0명</p></div><div class="metric"><p class="muted">이미지 생성 경험</p><p class="value" id="imageRate">0%</p></div><div class="metric"><p class="muted">바이브 코딩 경험</p><p class="value" id="codeRate">0%</p></div></div><p class="small muted">이미지 생성·바이브 코딩 경험 비율은 각 문항에서 실제 시도 경험을 선택한 응답자 수 ÷ 전체 응답자 수입니다.</p>
+
+<section id="dashboard" hidden><h2>AI 활용, 경험의 분포</h2><p id="freshness" class="muted">아직 응답을 불러오지 않았습니다.</p><div class="actions"><button id="refresh" type="button">새로고침</button><button id="csv" type="button" disabled>전체 응답 CSV</button><button id="reset" class="danger" type="button" disabled>응답 전체 초기화</button><button id="logout" type="button">로그아웃</button></div>
+
+<p class="reset-note">초기화는 테스트·실제 응답을 구분하지 않고 전체 삭제합니다. 필요한 자료는 먼저 CSV로 보관하세요.</p><div class="metrics"><div class="metric"><p class="muted">전체 응답</p><p class="value" id="total">0명</p></div><div class="metric"><p class="muted">이미지 생성 경험</p><p class="value" id="imageRate">0%</p></div><div class="metric"><p class="muted">바이브 코딩 경험</p><p class="value" id="codeRate">0%</p></div></div><p class="small muted">이미지 생성·바이브 코딩 경험 비율은 각 문항에서 실제 시도 경험을 선택한 응답자 수 ÷ 전체 응답자 수입니다.</p>
+
 <div id="results" class="grid"></div><h2 class="sectiontitle">최근 응답 20건</h2><p class="muted small">표에는 선택지 번호(1부터)를 표시합니다. CSV에는 전체 응답의 선택지 문구가 들어갑니다. 시각은 한국 시간입니다.</p><div class="tablewrap"><table><thead><tr id="tablehead"><th scope="col">제출 시각 (한국)</th></tr></thead><tbody id="recent"></tbody></table></div></section>
-<p id="status" class="status" role="status" aria-live="polite"></p></main><footer>관리자 전용 · 응답 자료는 교육 개선 목적으로만 사용하세요.</footer><script>
+
+<p id="status" class="status" role="status" aria-live="polite"></p></main><footer>관리자 전용 · 응답 자료는 교육 개선 목적으로만 사용하세요.</footer><dialog id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetWarning"><form id="resetForm"><h2 id="resetTitle">응답 전체를 삭제할까요?</h2><p id="resetWarning"></p><p>삭제한 응답은 이 화면에서 복구할 수 없습니다. 실제 학생 응답이 포함되어 있으면 취소하세요.</p><label for="resetWord">계속하려면 아래에 <strong>초기화</strong>를 입력하세요.</label><input id="resetWord" type="text" autocomplete="off" required pattern="초기화"><div class="actions"><button id="resetCancel" type="button" autofocus>취소</button><button id="resetConfirm" class="danger" type="submit" disabled>영구 삭제</button></div></form></dialog><script>
+
 const CONFIG = {
+
   url: 'https://gcatsutpctutxneaweka.supabase.co',
+
   key: 'sb_publishable_RqeaUmZZHUwsnNNi0T1_Ow_gFvICz0A'
+
 };
+
 const QUESTIONS = [{"title": "AI에 대해 얼마나 알고 있나요?", "options": ["처음 들어 보거나 잘 몰라요", "이름과 대략적인 뜻은 알아요", "주요 기능과 활용 방법을 알아요", "원리와 한계까지 설명할 수 있어요"]}, {"title": "생성형 AI에 대한 설명으로 가장 알맞은 것은?", "options": ["항상 사실만 알려 주는 검색 도구", "학습한 패턴을 바탕으로 글·이미지 등을 만드는 기술", "인터넷 연결 속도를 높이는 기술", "잘 모르겠어요"]}, {"title": "최근 한 달 동안 AI 도구를 얼마나 사용했나요?", "options": ["사용하지 않았어요", "월 1~3회", "주 1~2회", "주 3회 이상"]}, {"title": "AI 챗봇으로 학습이나 과제를 도와 본 적이 있나요?", "options": ["없어요", "한두 번 시도했어요", "가끔 사용해요", "자주 사용해요"]}, {"title": "AI로 이미지를 생성해 본 적이 있나요?", "options": ["없어요", "한두 번 시도했어요", "가끔 만들어요", "자주 만들어요"]}, {"title": "AI로 영상을 만들거나 편집해 본 적이 있나요?", "options": ["없어요", "자동 자막·음성 등 일부 기능을 써 봤어요", "AI 영상 생성이나 편집을 해 봤어요", "여러 AI 영상 기능을 함께 활용해요"]}, {"title": "바이브 코딩을 해 본 적이 있나요?", "options": ["처음 듣거나 해 본 적 없어요", "들어 봤지만 해 본 적 없어요", "AI에 말로 요청해 코드를 만들어 봤어요", "만든 코드를 수정해 웹·앱을 완성해 봤어요"]}, {"title": "AI가 준 정보를 사용할 때 사실을 확인하나요?", "options": ["AI를 사용해 본 적 없어요", "별도로 확인하지 않아요", "중요한 내용은 다른 자료로 확인해요", "출처와 내용을 여러 자료로 비교해요"]}, {"title": "AI에 입력하면 안 되는 정보로 가장 알맞은 것은?", "options": ["공개된 날씨 정보", "개인정보와 비밀번호", "일반적인 수학 문제", "잘 모르겠어요"]}, {"title": "학교에서 가장 배우고 싶은 AI 활용은 무엇인가요?", "options": ["학습·자료 조사와 글쓰기", "이미지·디자인 제작", "영상·음성 제작과 편집", "바이브 코딩으로 웹·앱 만들기", "AI 원리·윤리와 안전한 사용", "아직 잘 모르겠어요"]}];
+
 const DEMO = new URLSearchParams(location.search).get('demo') === '1';
+
 const $ = id => document.getElementById(id);
+
 const configured = () => /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(CONFIG.url) && !CONFIG.url.includes('YOUR_') && CONFIG.key.startsWith('sb_publishable_');
+
 function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
+
 function message(text){$('status').textContent=text;}
+
 async function api(path,{method='GET',body,token,headers={}}={}){
+
  const r=await fetch(CONFIG.url+path,{method,headers:{apikey:CONFIG.key,...(token?{Authorization:'Bearer '+token}:{}),...(body?{'Content-Type':'application/json'}:{}),...headers},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(20000),cache:'no-store',credentials:'omit'});
+
  const data=await r.json().catch(()=>null);
+
  if(!r.ok){const error=new Error(r.status===401?'로그인이 만료되었거나 계정 정보가 올바르지 않습니다.':r.status===403?'관리자 권한이 없습니다. 계정 허용 목록을 확인하세요.':'요청에 실패했습니다. 연결과 백엔드 설정을 확인하고 다시 시도하세요.');error.status=r.status;throw error;}
+
  return data;
+
 }
 
-let accessToken='',expiresAt=0,rows=[],busy=false,expiryTimer,sessionVersion=0;
+
+
+let accessToken='',expiresAt=0,rows=[],busy=false,expiryTimer,sessionVersion=0,demoCleared=false;
+
 const fmt=iso=>new Date(iso).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',hour12:false});
+
 const demoRows=()=>Array.from({length:24},(_,i)=>({id:'demo-'+i,created_at:new Date(Date.UTC(2026,11,6,0,i)).toISOString(),answers:QUESTIONS.map((q,j)=>(i*7+j*3)%q.options.length)}));
-function clearSession(){sessionVersion++;clearTimeout(expiryTimer);accessToken='';expiresAt=0;rows=[];$('dashboard').hidden=true;$('login').hidden=false;$('results').replaceChildren();$('recent').replaceChildren();$('csv').disabled=true;}
+
+function clearSession(){if($('resetDialog').open)$('resetDialog').close();$('resetWord').value='';$('reset').disabled=true;sessionVersion++;clearTimeout(expiryTimer);accessToken='';expiresAt=0;rows=[];$('dashboard').hidden=true;$('login').hidden=false;$('results').replaceChildren();$('recent').replaceChildren();$('csv').disabled=true;}
+
 function render(){
+
  const n=rows.length;$('total').textContent=n+'명';const percent=fn=>n?Math.round(rows.filter(fn).length/n*100):0;
+
  $('imageRate').textContent=percent(r=>r.answers[4]>0)+'%';$('codeRate').textContent=percent(r=>r.answers[6]>=2)+'%';$('results').replaceChildren();
+
  QUESTIONS.forEach((q,i)=>{const section=el('section',undefined,'result');section.append(el('h2',`${i+1}. ${q.title}`));q.options.forEach((text,j)=>{const count=rows.filter(r=>r.answers[i]===j).length,p=n?count/n*100:0;const line=el('div',undefined,'barrow'),bar=el('span',undefined,'barfill');bar.style.width=p+'%';bar.setAttribute('aria-hidden','true');line.append(bar,el('span',text),el('span',`${count}명 · ${p.toFixed(1)}%`,'num'));section.append(line)});if(!n)section.append(el('p','아직 접수된 응답이 없습니다.','muted'));$('results').append(section)});
+
  $('recent').replaceChildren();rows.slice().reverse().slice(0,20).forEach(r=>{const tr=el('tr');tr.append(el('td',fmt(r.created_at)));r.answers.forEach(a=>tr.append(el('td',String(a+1))));$('recent').append(tr)});$('csv').disabled=false;
+
 }
+
 async function load(){
- if(busy)return;const version=sessionVersion;busy=true;$('refresh').disabled=true;$('csv').disabled=true;message('전체 응답을 불러오는 중입니다…');
+
+ if(busy)return;const version=sessionVersion;busy=true;$('reset').disabled=true;$('refresh').disabled=true;$('csv').disabled=true;message('전체 응답을 불러오는 중입니다…');
+
  try{
-  if(DEMO){rows=demoRows();}else{
+
+  if(DEMO){rows=demoCleared?[]:demoRows();}else{
+
    if(Date.now()>=expiresAt)throw Object.assign(new Error('로그인이 만료되었습니다. 다시 로그인해 주세요.'),{status:401});
+
    // 서버 시각의 스냅샷과 keyset 페이지로 1,000행 기본 제한·offset 누락을 피합니다.
+
    const snapshot=await api('/rest/v1/rpc/admin_snapshot',{method:'POST',body:{},token:accessToken});
+
    let all=[],after=null;
+
    for(;;){const page=await api('/rest/v1/rpc/admin_page',{method:'POST',body:{p_until:snapshot,p_after:after},token:accessToken});all.push(...page);if(version!==sessionVersion)return;if(page.length<500)break;after=page[page.length-1].seq;message(`${all.length}건 불러옴…`);}
+
    rows=all;
+
   }
+
   if(version!==sessionVersion)return;
+
   render();$('freshness').textContent=(DEMO?'샘플 데이터 · ':'')+fmt(new Date().toISOString())+'에 새로고침';message(rows.length?'전체 응답을 불러왔습니다.':'아직 접수된 응답이 없습니다.');
+
  }catch(err){if(err.status===401||err.status===403){clearSession();}message(err.message+' 이전 집계가 보인다면 최신 자료가 아닙니다.');}
- finally{busy=false;$('refresh').disabled=false;}
+
+ finally{busy=false;$('refresh').disabled=false;$('reset').disabled=$('csv').disabled||rows.length===0;}
+
 }
+
 $('loginform').addEventListener('submit',async e=>{
+
  e.preventDefault();if(!configured()){message('먼저 HTML의 CONFIG와 백엔드를 설정해 주세요.');return;}
+
  $('loginbutton').disabled=true;message('로그인 확인 중…');
+
  try{const auth=await api('/auth/v1/token?grant_type=password',{method:'POST',body:{email:$('email').value.trim(),password:$('password').value}});accessToken=auth.access_token;expiresAt=Date.now()+auth.expires_in*1000;expiryTimer=setTimeout(()=>{clearSession();message('로그인이 만료되었습니다. 다시 로그인해 주세요.');},auth.expires_in*1000);$('login').hidden=true;$('dashboard').hidden=false;await load();}catch(err){clearSession();message(err.status===400?'이메일 또는 비밀번호를 확인하세요.':err.message);}finally{$('password').value='';$('loginbutton').disabled=false;}
+
 });
+
+
+let resetSnapshot=null;
+$('reset').onclick=()=>{
+ if(busy||!rows.length)return;
+ resetSnapshot={version:sessionVersion,count:rows.length,last:rows.reduce((max,r)=>Math.max(max,Number(r.seq)||0),0)};
+ $('resetWarning').textContent=(DEMO?'데모 응답 ':'현재 조회한 전체 응답 ')+rows.length+'건을 삭제합니다. 테스트 응답만 골라 지우는 기능이 아닙니다.';
+ $('resetWord').value='';$('resetConfirm').disabled=true;$('resetDialog').showModal();$('resetCancel').focus();
+};
+$('resetWord').oninput=()=>{$('resetConfirm').disabled=$('resetWord').value!=='초기화';};
+$('resetCancel').onclick=()=>{$('resetDialog').close();$('resetWord').value='';};
+$('resetForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(busy||$('resetWord').value!=='초기화'||!resetSnapshot)return;
+ const snapshot=resetSnapshot;
+ if(snapshot.version!==sessionVersion||(!DEMO&&Date.now()>=expiresAt)){clearSession();message('로그인이 만료되었습니다. 다시 로그인해 주세요.');return;}
+ busy=true;$('resetDialog').close();$('resetWord').value='';
+ for(const id of ['reset','refresh','csv'])$(id).disabled=true;
+ message('전체 응답을 삭제하는 중입니다…');
+ try{
+  let result;
+  if(DEMO){demoCleared=true;result={deleted:snapshot.count};}
+  else{result=await api('/rest/v1/rpc/admin_reset_survey',{method:'POST',token:accessToken,body:{p_confirmation:'초기화',p_expected_count:snapshot.count,p_expected_last_seq:snapshot.last}});}
+  if(snapshot.version!==sessionVersion)return;
+  rows=[];render();$('freshness').textContent=fmt(new Date().toISOString())+' 초기화 완료 · 이후 접수된 응답은 새로고침으로 확인하세요.';
+  message((DEMO?'데모 응답 ':'응답 ')+result.deleted+'건을 삭제했습니다.');
+ }catch(err){
+  if(snapshot.version!==sessionVersion)return;
+  if(err.status===401||err.status===403)clearSession();
+  message(err.status===409?'조회 후 응답이 변경되어 안전을 위해 삭제하지 않았습니다. 새로고침 후 다시 확인하세요.':err.status===404?'초기화 기능의 서버 설정이 필요합니다. 초기화기능_추가.sql을 Supabase에서 실행하세요.':'삭제 완료를 확인하지 못했습니다. 새로고침으로 실제 응답 수를 확인하세요. '+err.message);
+ }finally{
+  busy=false;$('refresh').disabled=false;$('reset').disabled=true;
+  // 실패 시 이전 응답 CSV가 남아 있어도 최신 상태를 확인하기 전 재삭제는 허용하지 않습니다.
+ }
+});
+
 $('refresh').onclick=load;
+
 $('logout').onclick=async()=>{const token=accessToken;clearSession();message('로그아웃했습니다.');if(token)try{await api('/auth/v1/logout',{method:'POST',token});}catch{message('화면의 로그인 정보를 삭제했습니다. 서버 연결이 끊겨 기존 토큰은 만료 시까지 유효할 수 있습니다.');}};
+
 function csvCell(value){let s=String(value??'');if(/^[=+@\-\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}
+
 function makeCsv(data){return '\uFEFF'+[['응답 번호','제출 시각 (한국)',...QUESTIONS.map(q=>q.title)],...data.map(r=>[r.id,fmt(r.created_at),...r.answers.map((v,i)=>QUESTIONS[i].options[v])])].map(r=>r.map(csvCell).join(',')).join('\r\n');}
+
 $('csv').onclick=()=>{const blob=new Blob([makeCsv(rows)],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download=(DEMO?'DEMO-':'')+'ansan-ai-'+new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'})+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+
 QUESTIONS.forEach((q,i)=>{const th=el('th',String(i+1));th.scope='col';th.title=q.title;$('tablehead').append(th)});
+
 if(DEMO){$('mode').hidden=false;$('mode').textContent='데모 모드 · 아래 24건은 화면 검증용 가상 응답입니다. 실제 응답과 무관합니다.';$('login').hidden=true;$('dashboard').hidden=false;$('logout').textContent='데모 종료';$('logout').onclick=()=>location.href='admin.html';load();}
+
 else if(!configured()){$('mode').hidden=false;$('mode').textContent='백엔드 미설정 · 설정 안내의 CONFIG 연결과 관리자 등록을 먼저 완료하세요.';}
+
 </script></body></html>
